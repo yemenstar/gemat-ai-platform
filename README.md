@@ -1,47 +1,30 @@
-# GEMAT ALEKHTIAR — AI Recruitment Platform (Starter)
+# GEMAT ALEKHTIAR — AI Platform V2
+شركة قمة الاختيار للاستقدام | Independent Next.js preview, version 0.2.0.
 
-Brand: GEMAT ALEKHTIAR RECRUITMENT COMPANY
-Arabic: شركة قمة الاختيار للاستقدام
-Domain target: gemat-alekhtiar.com.sa
-Approved source countries on this site: Philippines, Ethiopia, Bangladesh only.
+This revision builds on the existing GEMAT starter and keeps the exact supplied logo, navy and gold brand, original contact numbers and the Philippines, Ethiopia and Bangladesh only. It does not modify the production website or DNS.
 
-## What is included
-- Next.js 15 + React 19 application starter.
-- Arabic-first RTL UI with English language toggle.
-- Supplied company logo copied unchanged to `public/gemat-logo.webp`.
-- Responsive landing page, services, approved countries, profiles placeholder, process, about and enquiry sections.
-- AI assistant UI and server API route. The assistant is not live until `OPENAI_API_KEY` is configured on the server.
-- Supabase schema starter for enquiries, worker profiles and CRM contacts. No public database policies are enabled.
-- No WordPress dependency.
+## Preview features
+- Arabic/English responsive design, RTL/LTR, recruitment country selector.
+- Three explicitly fictional search examples with filters by country, skill and illustrative experience. They are not actual candidates or availability claims.
+- Local-only demo requests, reference lookup and public admin demonstration with stage updates. State resets on refresh; no personal data is collected.
+- Bilingual scripted FAQ mode; no actual AI service is active by default. Assistant API exists but requires explicit GEMAT_AI_ENABLED=true and a server-side OPENAI_API_KEY. Before enabling, implement and verify shared rate limiting, abuse protection, billing caps and privacy handling. Never commit keys.
+- Direct phone and WhatsApp links copied from the original project.
+- Enquiry API remains disabled; the SQL schema is a starting point, not a connected database.
 
-## Run locally
-1. Install Node.js 20.9+.
-2. Copy `.env.example` to `.env.local`.
-3. Run `npm install`.
-4. Run `npm run dev` and open `http://localhost:3000`.
+## Build
+    npm ci
+    npm run typecheck
+    npm run build
+    npm start
 
-## Enable AI assistant
-Set `OPENAI_API_KEY` in server environment. Optionally set `OPENAI_MODEL`.
-Never put API keys in `NEXT_PUBLIC_*` variables or browser code.
+## Staging deployment
+Use the existing repository yemenstar/gemat-ai-platform and its existing Netlify preview only. Prefer a new branch (e.g. v2-preview), inspect the diff and open a PR for review. Netlify deploy previews depend on current project settings. Alternatively commit the reviewed changes to the configured staging branch and allow Netlify to rebuild. Do not link, transfer, or configure the official domain.
+Keep node_modules, .next, .env and all credentials out of Git.
+Build command: npm run build. Retain the existing Netlify Next.js integration.
+The archive contains project source, not a static export; upload extracted files/folders.
 
-## Database
-Create a NEW dedicated Supabase project (not connected to the current website), review `supabase-schema.sql`, then run it in that project's SQL editor. Configure environment variables. Add authentication, staff roles, audit logs, retention rules and security policies before storing real personal data.
+## Before real production operation
+Connect an independent Supabase project, configure RLS and staff authentication/roles, implement secure server endpoints, approved profile publication consent, retention, audit logs, validated inputs, request tracking authorization, backups and monitoring. Verify actual company data and legal/privacy copy. Do not accept live requests or publish worker records before these checks. No changes to DNS or current hosting.
 
-## Production work still required
-- Connect enquiry endpoint to Supabase and email/CRM notification; currently it is preview-only and does not store submissions.
-- Implement staff authentication, roles and audit logging.
-- Build secure CRUD for worker profiles and verified availability.
-- Add rate limiting, CAPTCHA/anti-spam, privacy notice, consent and data retention.
-- Confirm company-approved legal copy, services, fee details and operational workflows.
-- Add Arabic/English SEO metadata, analytics/consent controls, monitoring, backups and production tests.
-- Configure domain/DNS and hosting only after company approval.
-
-## Safety / deployment
-This project is standalone and has not accessed or modified `gemat-alekhtiar.com.sa`. Deploy first to a separate staging URL. Do not point the production domain or change DNS until the owner approves.
-
-
-## Preview limitations
-
-- The AI assistant requires `OPENAI_API_KEY` in the hosting provider environment settings. Without it, the assistant displays a contact fallback.
-- The enquiry form endpoint is deliberately disabled in this preview and does not store or transmit personal information. Do not collect real customer or worker data until secure storage, access controls, consent and retention are implemented and tested.
-- No production domain or DNS configuration is included.
+## V2.1 operations upgrade
+Read SETUP-V2.1.md first. V2.1 adds private staff management, company-supplied price and duration previews, database-ready enquiry storage and tracking, and deterministic price answers. The previous V2 notes describe the original demo and are superseded by the V2.1 setup guide where they differ.

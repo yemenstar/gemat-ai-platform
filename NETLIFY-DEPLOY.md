@@ -1,22 +1,10 @@
-# GEMAT — Netlify preview deployment
+# V2 – Netlify staging
+Use the existing GEMAT preview project only. Do not modify domain, DNS or main company hosting.
+1. Extract the ZIP; upload the files and folders inside gemat-ai-platform to the existing repository, preserving their paths.
+2. Prefer a V2 branch and PR; use a Netlify Deploy Preview if configured. Verify all changed files first. Existing Netlify configuration detects Next.js.
+3. Build command: npm run build. Follow Netlify's framework detection for publish output.
+4. Verify both Arabic and English, filters, local demo request creation and tracking, demo admin stage change, and scripted FAQ mode.
+5. Keep GEMAT_AI_ENABLED=false (default). No real database connection or data collection.
+6. Do not add any API keys to public GitHub. No production domain configuration is included.
 
-This project is configured for Netlify's Next.js runtime. Deploy it to a new Netlify site with a separate `*.netlify.app` address. Do not connect or change the production domain `gemat-alekhtiar.com.sa`.
-
-## Deploy
-1. Create/sign in to a Netlify account.
-2. Push this project folder to a new Git repository (recommended: `gemat-ai-platform-preview`).
-3. In Netlify choose **Add new project → Import an existing project**, authorize the Git provider, and select that repository.
-4. Keep the build command as `npm run build`. Netlify should detect Next.js and use the included `@netlify/plugin-nextjs` configuration.
-5. Deploy using the generated `*.netlify.app` subdomain. Do not add the company domain or edit DNS.
-
-## Environment variables
-Add secrets only in the Netlify site's environment-variable settings, never in source files:
-- `OPENAI_API_KEY` (optional; enables the AI assistant)
-- `OPENAI_MODEL` (optional)
-- `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (only after creating a separate staging Supabase project and reviewing its security policies)
-- `SUPABASE_SERVICE_ROLE_KEY` (only if the server implementation requires it; never expose it as a `NEXT_PUBLIC_` variable)
-
-The enquiry endpoint is currently preview-only and does not persist submissions. Do not use this preview to collect real customer or worker personal data until secure storage, access controls, consent, and retention are implemented.
-
-## Free-plan guardrails
-Netlify Free currently has a hard monthly allowance of 300 credits. When the allowance is exhausted, usage pauses until the next cycle; keep any auto-recharge/payment option disabled. Check the current pricing and terms before publishing.
+V2.1: see SETUP-V2.1.md for the additional environment variables and database procedure. Keep live requests and AI disabled until verified. Review against the existing unmerged Netlify AI Gateway agent branch. Do not overwrite main or publish directly without comparing changes.
