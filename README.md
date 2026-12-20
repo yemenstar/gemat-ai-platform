@@ -45,3 +45,5 @@ This project is standalone and has not accessed or modified `gemat-alekhtiar.com
 - The AI assistant requires `OPENAI_API_KEY` in the hosting provider environment settings. Without it, the assistant displays a contact fallback.
 - The enquiry form endpoint is deliberately disabled in this preview and does not store or transmit personal information. Do not collect real customer or worker data until secure storage, access controls, consent and retention are implemented and tested.
 - No production domain or DNS configuration is included.
+
+<!-- GEMAT: rebuild after production environment configuration update. -->
