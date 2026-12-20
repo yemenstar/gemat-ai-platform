@@ -1,30 +1,15 @@
-import OpenAI from "openai";
-import { NextResponse } from "next/server";
-
-export const runtime = "nodejs";
-
-export async function POST(request: Request) {
-  try {
-    const body = await request.json();
-    const message = typeof body?.message === "string" ? body.message.trim() : "";
-    const language = body?.language === "en" ? "en" : "ar";
-    if (!message) return NextResponse.json({ reply: language === "ar" ? "يرجى كتابة سؤالك." : "Please enter your question." }, { status: 400 });
-    if (!process.env.OPENAI_API_KEY) {
-      return NextResponse.json({ reply: language === "ar" ? "المساعد الذكي لم يُفعّل بعد. يمكنك التواصل مع الشركة على 920007209 أو 0505627031." : "The AI assistant is not configured yet. Please contact the company at 920007209 or 0505627031." });
-    }
-    const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
-    const completion = await client.chat.completions.create({
-      model: process.env.OPENAI_MODEL || "gpt-4o-mini",
-      temperature: 0.3,
-      messages: [
-        { role: "system", content: language === "ar"
-          ? "أنت المساعد الافتراضي لشركة قمة الاختيار للاستقدام (GEMAT ALEKHTIAR RECRUITMENT COMPANY) في السعودية. أجب بالعربية بوضوح واختصار. الشركة تعرض الاستقدام من الفلبين وإثيوبيا وبنجلاديش فقط. لا تخترع أسعاراً أو مدد إنجاز أو توافر عمالة أو متطلبات نظامية. عند عدم معرفة المعلومة، وجّه العميل للتواصل على 920007209 أو 0505627031. لا تطلب بيانات حساسة."
-          : "You are the virtual assistant for GEMAT ALEKHTIAR RECRUITMENT COMPANY in Saudi Arabia. Reply clearly and concisely in English. The platform lists the Philippines, Ethiopia and Bangladesh only. Never invent prices, timelines, worker availability or legal requirements. If unsure, direct the customer to 920007209 or 0505627031. Do not request sensitive personal data." },
-        { role: "user", content: message }
-      ]
-    });
-    return NextResponse.json({ reply: completion.choices[0]?.message?.content || (language === "ar" ? "يرجى التواصل مع الشركة لمساعدتك." : "Please contact the company for assistance.") });
-  } catch {
-    return NextResponse.json({ reply: "تعذر معالجة السؤال حالياً. يرجى التواصل مع الشركة هاتفياً." }, { status: 200 });
-  }
+import {NextResponse} from "next/server";
+export async function POST(req:Request){
+ try{
+  const len=Number(req.headers.get("content-length")||0);if(len>3000)return NextResponse.json({error:"too_large"},{status:413});
+  const reader=req.body?.getReader();if(!reader)return NextResponse.json({error:"invalid"},{status:400});let raw="",size=0;const decoder=new TextDecoder();
+  try{while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>3000){await reader.cancel();return NextResponse.json({error:"too_large"},{status:413})}raw+=decoder.decode(value,{stream:true})}raw+=decoder.decode()}finally{reader.releaseLock()}
+  const body=JSON.parse(raw),q=typeof body.message==="string"?body.message.trim().toLowerCase():"",ar=body.language!=="en";
+  if(!q||q.length>500)return NextResponse.json({error:"invalid"},{status:400});
+  let reply=ar?"للمعلومات المعتمدة حول التوفر والأسعار والمواعيد تواصل على 920007209. لا ترسل بيانات شخصية هنا.":"For confirmed availability, prices and appointments contact 920007209. Do not share personal data here.";
+  if(/دول|جنسي|countr|nationalit/.test(q))reply=ar?"دول الاستقدام المدرجة: الفلبين وإثيوبيا وبنجلاديش. التوفر يحتاج تأكيد الشركة.":"Listed countries: Philippines, Ethiopia and Bangladesh. Confirm availability with our team.";
+  else if(/متابع|حالة|track|status/.test(q))reply=ar?"يمكنك تسجيل الدخول إلى بوابة العملاء لمتابعة طلباتك المسجلة.":"Sign in to the customer portal to view your own requests.";
+  else if(/سير|ملف|profile|cv/.test(q))reply=ar?"تعرض صفحة السير الذاتية الملفات المعتمدة للنشر فقط.":"The profiles section shows only approved published profiles.";
+  return NextResponse.json({reply,mode:"information"},{headers:{"Cache-Control":"no-store"}});
+ }catch{return NextResponse.json({error:"invalid"},{status:400})}
 }
