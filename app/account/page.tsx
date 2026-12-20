@@ -1,0 +1,21 @@
+"use client";
+import {useEffect,useRef,useState,type FormEvent} from "react";
+import {accountClient,strongPassword} from "../../lib/account";
+export default function Account(){
+ const [client]=useState(accountClient),[enabled,setEnabled]=useState(false),[loaded,setLoaded]=useState(false),[verified,setVerified]=useState(false),[busy,setBusy]=useState(false),[message,setMessage]=useState("");
+ const once=useRef(false);
+ const [mode,setMode]=useState<"signup"|"recovery">("signup");
+ useEffect(()=>{if(once.current)return;once.current=true;const params=new URLSearchParams(location.search),code=params.get("code");if(params.get("mode")==="recovery")setMode("recovery");
+  if(code){history.replaceState(null,"",location.pathname);client.auth.exchangeCodeForSession(code).then(async r=>{if(r.error){setMessage("تعذر التحقق من الرابط. استخدم المتصفح الذي طلب الرابط منه.");return}if(params.get("mode")==="recovery")setVerified(true);else{await client.auth.signOut();setMessage("تم التحقق من الحساب. يمكنك الآن تسجيل الدخول.")}}).catch(()=>setMessage("تعذر التحقق من الرابط."))}
+  client.from("gemat_portal_settings").select("registration_open").eq("id",true).single().then(r=>{setEnabled(!r.error&&r.data?.registration_open===true);setLoaded(true)})
+ },[client]);
+ async function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();const f=new FormData(e.currentTarget);setBusy(true);setMessage("");try{
+  const password=String(f.get("password")||"");
+  if(verified){if(!strongPassword(password)||password!==f.get("confirm"))throw Error("password");const r=await client.auth.updateUser({password});if(r.error)throw r.error;await client.auth.signOut();setVerified(false);setMessage("تم تحديث كلمة المرور. سجل الدخول من جديد.");return}
+  if(!enabled)throw Error("off");const email=String(f.get("email")||"").trim();
+  if(mode==="signup"){if(f.get("consent")!=="on"||!strongPassword(password)||password!==f.get("confirm"))throw Error("password");const r=await client.auth.signUp({email,password,options:{emailRedirectTo:location.origin+"/account"}});if(r.error)throw r.error;if(r.data.session){await client.auth.signOut();setMessage("يلزم تأكيد البريد قبل الدخول. تواصل مع الشركة.");return}}
+  else{const r=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+"/account?mode=recovery"});if(r.error)throw r.error}
+  setMessage("إذا كانت خدمة البريد مهيأة والحساب مؤهلًا، سيصلك رابط. افتحه في نفس المتصفح.");
+ }catch{setMessage("لم يُؤكد تنفيذ الطلب. تأكد من المتطلبات وحاول لاحقًا أو تواصل مع الشركة.")}finally{setBusy(false)}}
+ return <main className="portal-shell" dir="rtl"><header><div className="container nav"><a href="/portal" className="btn light">بوابة العملاء</a><b>GEMAT</b></div></header><div className="container section"><div className="heading"><h1>حسابات العملاء</h1><p>التحقق بالبريد الإلكتروني</p></div>{message&&<p role="status" className="portal-notice">{message}</p>}{!loaded&&!verified?<p>جاري التحقق من إعدادات الحساب.</p>:!enabled&&!verified?<div className="card"><h2>إنشاء الحسابات غير متاح حاليًا</h2><p>لم تُعتمد معالجة بيانات العملاء بعد. لا تدخل بيانات حقيقية. للتواصل: <a href="tel:920007209">920007209</a>.</p></div>:<form className="card portal-form" onSubmit={submit}>{!verified&&<><label>الخدمة<select value={mode} onChange={e=>setMode(e.target.value as "signup"|"recovery")}><option value="signup">إنشاء حساب</option><option value="recovery">استعادة كلمة المرور</option></select></label><label>البريد الإلكتروني<input name="email" type="email" autoComplete="email" required/></label></>}{(verified||mode==="signup")&&<><label>كلمة مرور جديدة<input type="password" name="password" autoComplete="new-password" minLength={12} maxLength={128} required/></label><small>12 حرفًا على الأقل، تتضمن حرفًا كبيرًا وصغيرًا ورقمًا ورمزًا.</small><label>تأكيد كلمة المرور<input type="password" name="confirm" autoComplete="new-password" required/></label></>}{!verified&&mode==="signup"&&<label><input type="checkbox" name="consent" required/> قرأت <a href="/privacy">إشعار الخصوصية</a> وأوافق على استخدام البريد لإدارة حسابي.</label>}<button disabled={busy} className="btn">{verified?"حفظ كلمة المرور":mode==="signup"?"إنشاء حساب":"طلب رابط استعادة"}</button></form>}</div></main>
+}

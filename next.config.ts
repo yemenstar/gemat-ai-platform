@@ -8,6 +8,6 @@ const nextConfig: NextConfig = {
  {key:"Permissions-Policy",value:"camera=(), microphone=(), geolocation=()"},
  {key:"Content-Security-Policy",value:"frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"},
  {key:"X-Robots-Tag",value:"noindex, nofollow"}
- ]}]}
+ ]},{source:"/translation",headers:[{key:"Permissions-Policy",value:"camera=(), microphone=(self), geolocation=()"}]}]}
 };
 export default nextConfig;
