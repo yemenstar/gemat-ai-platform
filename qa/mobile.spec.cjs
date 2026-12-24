@@ -86,3 +86,6 @@ test('real WebRTC synthetic connection on mobile emulation',async({page},info)=>
  if(caps.canvas){await expect(page.getByTestId('peer-video')).toContainText('تم الاستقبال',{timeout:30000})}
  await page.getByRole('button',{name:'إنهاء الاختبار'}).click();await expect(page.getByTestId('peer-status')).toContainText('تم إيقاف');
 });
+
+
+test('room consent gates and synthetic-only preview notice on mobile',async({page})=>{await page.goto('/interviews');const room=page.getByRole('region',{name:'غرف المقابلات التجريبية'});await expect(room.getByRole('button',{name:'إنشاء غرفة مقابلة'})).toBeDisabled();await room.getByRole('checkbox').check();await expect(room.getByRole('button',{name:'إنشاء غرفة مقابلة'})).toBeEnabled();await expect(room.getByTestId('room-connected')).toContainText('غير متصل');await noOverflow(page);});
