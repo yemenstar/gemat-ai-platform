@@ -1,9 +1,2 @@
-import { NextResponse } from "next/server";
-
-// Intentionally disabled in the preview: no customer information is stored or transmitted.
-export async function POST() {
-  return NextResponse.json(
-    { error: "Enquiry submission is not enabled on this preview. Please contact the company by phone or WhatsApp." },
-    { status: 503 }
-  );
-}
+import {NextResponse} from "next/server";
+export async function POST(){return NextResponse.json({error:"Live intake disabled pending privacy approval"},{status:403});}

@@ -1,0 +1,27 @@
+name: Portal validation
+on:
+  push:
+    branches: [feature/interviews-translator]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
+      - name: Build
+        run: npm run build
+      - name: Install pinned mobile test tools
+        run: npm install --no-save --package-lock=false --no-audit --no-fund @playwright/test@1.56.1
+      - name: Install browser engines
+        run: npx playwright install --with-deps chromium webkit
+      - name: Synthetic mobile QA (no real API credentials)
+        run: npx playwright test --config=qa/playwright.config.cjs

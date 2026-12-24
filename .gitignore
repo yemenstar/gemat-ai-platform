@@ -1,0 +1,6 @@
+
+/public/gemat-runtime/
+.netlify/
+.next/
+node_modules/
+*.tsbuildinfo
