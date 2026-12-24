@@ -32,7 +32,7 @@ export default function Home() {
         <div className="row"><a className="btn gold" href="/orders">{ar ? "ابدأ طلبًا تجريبيًا" : "Start a sample order"}</a><a className="btn ghost" href="/matching">{ar ? "استعرض المرشحات" : "Explore candidates"}</a></div>
         <a className="gemat-hero-contact" href={contact.whatsapp} target="_blank" rel="noopener noreferrer">{ar ? "تواصل مع فريقنا عبر واتساب" : "Contact our team on WhatsApp"}</a>
       </div>
-      <div className="gemat-hero-media"><PhotoTile index={0}/><div className="gemat-photo-caption">{ar ? "صورة توضيحية" : "Illustrative image"}</div></div>
+      <div className="gemat-hero-media" role="img" aria-label={ar ? "مشهد تمثيلي لخدمات الاستقدام المنزلية" : "Illustrative scene of domestic recruitment services"}><PhotoTile index={0}/></div>
     </div></section>
     <section className="wrap gemat-prices" id="prices" aria-label={ar ? "الأسعار والمدة" : "Prices and timing"}>
       <div className="gemat-section-heading"><h2>{ar ? "دول الاستقدام" : "Recruitment countries"}</h2><p>{ar ? "اختر وجهتك واطّلع على التكلفة والمدة المتوقعة." : "Choose a country and view the cost and estimated timing."}</p></div>
