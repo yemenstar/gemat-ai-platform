@@ -6,7 +6,7 @@ const reqID='00000000-0000-4000-a000-000000000012';
 const intID='00000000-0000-4000-a000-000000000013';
 const fmt=(x)=>Buffer.from(JSON.stringify(x)).toString('base64url');
 const token=fmt({alg:'HS256',typ:'JWT'})+'.'+fmt({sub:uid,role:'authenticated',exp:Math.floor(Date.now()/1000)+3600})+'.mock';
-const routeHeader={'content-type':'application/json','access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'GET,POST,PATCH,OPTIONS','access-control-expose-headers':'content-range'};
+const routeHeader={'content-type':'application/json','access-control-allow-origin':'*','access-control-allow-headers':'authorization,apikey,content-type,x-client-info,x-supabase-api-version,prefer,accept,accept-profile,content-profile,range','access-control-allow-methods':'GET,POST,PATCH,OPTIONS','access-control-expose-headers':'content-range'};
 async function mockDb(page,admin=true){
  const data={gemat_preview_cvs:[],gemat_preview_requests:[],gemat_preview_interviews:[]};
  let seen=0;
