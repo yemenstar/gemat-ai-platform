@@ -1,0 +1,8 @@
+# GEMAT protected synthetic workflow
+- Preview only; do not merge into production until privacy/legal and release approval. The production domain and existing intake/publication gates remain unchanged.
+- Three new admin-only RLS tables (database/preview-manager.sql). No actual CV uploads, names, contacts, recordings, free text or client registration. 3 synthetic CVs, 1 linked request, 1 scheduled interview.
+- Existing approved Supabase manager credentials; no new account. Authentication token kept in memory; reload requires login. Admin authorization verified against gemat_cv_admins.
+- Test manager creates CV, reviews, simulates client request, links same country/skill, schedules, manually reviews structured task rubric and prints reviewed test report.
+- Interview local device test only; no remote video signaling/TURN, no recording. Translation uses browser on-device Translator, speech recognition with processLocally and local voices only where supported; not all languages, no guarantee of zero browser model downloads. No external AI request; intake API rejects all.
+- DB tests: anon denied, non-admin denied, admin CRUD link/report, invalid match and incomplete report blocked in rollback transaction.
+- Follow-up: manager signs in and exercises actual browser workflow; device permissions and supported language pair verify with artificial sample, human review; real CV ingestion and remote calls remain disabled pending privacy approval.
