@@ -1,0 +1,2 @@
+const {defineConfig,devices}=require('@playwright/test');
+module.exports=defineConfig({testDir:'.',testMatch:'mobile.spec.cjs',timeout:90000,expect:{timeout:15000},workers:2,retries:0,reporter:'list',use:{baseURL:'http://127.0.0.1:3000',trace:'retain-on-failure'},projects:[{name:'Android Chromium',use:{...devices['Pixel 7'],browserName:'chromium'}},{name:'iPhone WebKit',use:{...devices['iPhone 13'],browserName:'webkit'}}],webServer:{command:'npm run start -- --hostname 127.0.0.1',url:'http://127.0.0.1:3000',reuseExistingServer:false,timeout:60000}});
