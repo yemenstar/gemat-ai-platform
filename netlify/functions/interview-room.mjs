@@ -6,7 +6,9 @@ const equal = (a,b) => typeof a === 'string' && typeof b === 'string' && a.lengt
 const packet = x => typeof x === 'string' && x.length >= 40 && x.length <= 56000 && /^[A-Za-z0-9+/=]+$/.test(x);
 const respond = (body,status=200) => Response.json(body,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}});
 const TTL=5*60*1000;
-export default async function handler(req,context) {
+const deployStore=()=>getDeployStore({name:'gemat-interview-signals-v1',consistency:'strong'});
+// The store is injectable so tests can run the real rules without Netlify Blobs.
+export const createHandler=(openStore)=>async function handler(req,context) {
   // Never open a room outside the protected non-production preview.
   if(context.deploy?.context !== 'deploy-preview' || !context.user?.id) return respond({error:'preview-only'},403);
   if(req.method !== 'POST' || !req.headers.get('content-type')?.startsWith('application/json')) return respond({error:'method'},405);
@@ -16,7 +18,7 @@ export default async function handler(req,context) {
     if(raw.length>60000) return respond({error:'size'},413);
     const b=JSON.parse(raw);
     if(!hex(b.id,32)||!hex(b.token,64)) return respond({error:'invalid'},400);
-    const store=getDeployStore({name:'gemat-interview-signals-v1',consistency:'strong'});
+    const store=openStore();
     const offerKey=b.id+'/offer', answerKey=b.id+'/answer';
     if(b.action==='create'){
       if(!hex(b.guestHash,64)||!packet(b.offer))return respond({error:'invalid'},400);
@@ -42,3 +44,4 @@ export default async function handler(req,context) {
     return respond({error:'invalid'},400);
   }catch{return respond({error:'signaling-unavailable'},503);}
 }
+export default createHandler(deployStore);

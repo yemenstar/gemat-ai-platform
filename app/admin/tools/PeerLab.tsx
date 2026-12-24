@@ -3,7 +3,7 @@ import {useEffect,useRef,useState} from "react";
 const config:RTCConfiguration={iceServers:[],iceTransportPolicy:"all"};
 type Signal={type:"offer"|"answer";sdp:string};
 function parse(s:string,kind:"offer"|"answer"):Signal{if(s.length>30000)throw Error("invalid");const p=JSON.parse(s);if(p.type!==kind||typeof p.sdp!=="string"||!p.sdp.startsWith("v=0"))throw Error("invalid");return {type:kind,sdp:p.sdp};}
-async function gather(pc:RTCPeerConnection){if(pc.iceGatheringState==="complete")return;await new Promise<void>(resolve=>{let stop:ReturnType<typeof setTimeout>;const done=()=>{clearTimeout(stop);pc.removeEventListener("icegatheringstatechange",check);resolve()};const check=()=>{if(pc.iceGatheringState==="complete")done()};stop=setTimeout(done,7000);pc.addEventListener("icegatheringstatechange",check);check()});}
+async function gather(pc:RTCPeerConnection){if(pc.iceGatheringState==="complete")return;await new Promise<void>(resolve=>{const done=()=>{clearTimeout(stop);pc.removeEventListener("icegatheringstatechange",check);resolve()};const check=()=>{if(pc.iceGatheringState==="complete")done()};const stop=setTimeout(done,7000);pc.addEventListener("icegatheringstatechange",check);check()});}
 export default function PeerLab(){
  const [status,setStatus]=useState("جاهز للاختبار"),[mode,setMode]=useState<"idle"|"loop"|"offer"|"answer">("idle"),[out,setOut]=useState(""),[incoming,setIncoming]=useState(""),[channel,setChannel]=useState(false),[videoReceived,setVideoReceived]=useState(false),[hasVideo,setHasVideo]=useState(false),[busy,setBusy]=useState(false);
  const peers=useRef<RTCPeerConnection[]>([]),channels=useRef<RTCDataChannel[]>([]),streams=useRef<MediaStream[]>([]),timers=useRef<ReturnType<typeof setInterval>[]>([]);

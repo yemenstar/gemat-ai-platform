@@ -1,5 +1,10 @@
-import {NextResponse} from "next/server";
-export async function POST(request:Request){
- let lang="ar";try{const b=await request.json();lang=b?.language==="en"?"en":"ar";}catch{}
- return NextResponse.json({reply:lang==="ar"?"هذه معاينة اختبارية دون اتصال بنموذج خارجي. الدول المتاحة: الفلبين وإثيوبيا وبنجلاديش. لا تدخل بيانات شخصية.":"This is a test preview without an external AI call. Source countries: Philippines, Ethiopia and Bangladesh. Do not enter personal data."});
+import { NextResponse } from "next/server";
+import { answer } from "../../../lib/assistant";
+// Scripted answers only. The message is not logged, stored or forwarded.
+export async function POST(request: Request) {
+  let body: { message?: unknown; language?: unknown } | null = null;
+  try { body = await request.json(); } catch { /* handled below */ }
+  const message = typeof body?.message === "string" ? body.message.trim() : "";
+  if (!message || message.length > 200) return NextResponse.json({ error: "message must be 1 to 200 characters" }, { status: 400 });
+  return NextResponse.json(answer(message, body?.language === "en" ? "en" : "ar"), { headers: { "Cache-Control": "no-store" } });
 }
