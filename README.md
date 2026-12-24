@@ -45,3 +45,12 @@ This project is standalone and has not accessed or modified `gemat-alekhtiar.com
 - The AI assistant requires `OPENAI_API_KEY` in the hosting provider environment settings. Without it, the assistant displays a contact fallback.
 - The enquiry form endpoint is deliberately disabled in this preview and does not store or transmit personal information. Do not collect real customer or worker data until secure storage, access controls, consent and retention are implemented and tested.
 - No production domain or DNS configuration is included.
+
+## V2 website
+Customer pages use fictitious data held in the browser tab (`lib/demo.ts`). Prices, timing, services and the retention limit are defined once in `lib/catalog.ts`. Optional storage and downloads wait for consent (`lib/consent.ts`).
+
+Management pages (`/admin`, `/admin/orders`, `/admin/reports`, `/admin/tools`) sit behind one manager sign-in (`components/AdminGate.tsx`). That gate hides screens; the database access rules protect stored data.
+
+Before going live, work through `docs/release-checklist.md`.
+
+Checks: `npm run typecheck`, `npm run lint`, `npm run test:signaling`, and the Playwright suite in `qa/` (see `PREVIEW-MOBILE-QA.md`).

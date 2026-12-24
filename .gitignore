@@ -3,3 +3,4 @@
 .netlify/
 .next/
 node_modules/
+*.tsbuildinfo
