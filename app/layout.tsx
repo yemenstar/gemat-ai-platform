@@ -9,7 +9,8 @@ const display = El_Messiri({ subsets: ["arabic", "latin"], variable: "--font-dis
 const amharic = Noto_Sans_Ethiopic({ subsets: ["ethiopic"], variable: "--font-am", preload: false });
 const bengali = Noto_Sans_Bengali({ subsets: ["bengali"], variable: "--font-bn", preload: false });
 export const metadata: Metadata = {
-  title: "شركة قمة الاختيار للاستقدام | GEMAT ALEKHTIAR RECRUITMENT COMPANY",
+  title: "نسخة التقييم الداخلي | شركة قمة الاختيار للاستقدام",
+  robots: { index: false, follow: false },
   description: "شركة قمة الاختيار للاستقدام — حلول استقدام متكاملة وتجربة رقمية متطورة.",
   icons: { icon: "/icon-192.png", apple: "/icon-192.png" },
 };

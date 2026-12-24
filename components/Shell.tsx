@@ -8,7 +8,7 @@ import { useLang } from "./Lang";
 const main = ["orders", "matching", "interviews", "translation", "portal"];
 export function DemoBar() {
   const { ar } = useLang();
-  return <p className="preview-bar">{ar ? "عرض تجريبي ببيانات افتراضية. لا تُدخل بيانات شخصية." : "Demonstration with sample data. Do not enter personal details."}</p>;
+  return <p className="preview-bar">{ar ? "نسخة التقييم الداخلي • للموظفين والإدارة • بيانات افتراضية فقط" : "Internal review • Staff and management • Sample data only"}</p>;
 }
 export function Brand({ href = "/" }: { href?: string }) {
   return <a className="brand" href={href}><Image src="/gemat-logo.webp" alt="" width={60} height={60} /><span><b lang="ar" dir="rtl">شركة قمة الاختيار للاستقدام</b><small lang="en" dir="ltr">GEMAT ALEKHTIAR RECRUITMENT COMPANY</small></span></a>;
@@ -25,6 +25,7 @@ export default function Shell({ children }: { children: ReactNode }) {
     <header className="site-head"><div className="wrap">
       <Brand />
       <nav className="head-links" aria-label={ar ? "الروابط الرئيسية" : "Main"}>{main.map(id => { const s = services.find(x => x.id === id)!; return <a key={id} href={s.href}>{t(s.title)}</a>; })}</nav>
+      <a className="btn gold small" href="/evaluation">{ar ? "إرسال التقييم" : "Submit feedback"}</a>
       <LangButton />
       <button className="btn small" aria-expanded={open} aria-controls="all-services" onClick={() => setOpen(!open)}>{ar ? "كل الخدمات" : "All services"}</button>
     </div>
@@ -34,7 +35,7 @@ export default function Shell({ children }: { children: ReactNode }) {
     <footer className="site-foot"><div className="wrap">
       <div><b lang="ar">شركة قمة الاختيار للاستقدام</b><p lang="en" dir="ltr">GEMAT ALEKHTIAR RECRUITMENT COMPANY</p><p>{ar ? "الاستقدام من الفلبين وإثيوبيا وبنجلاديش." : "Recruitment from the Philippines, Ethiopia and Bangladesh."}</p></div>
       <ul><li><a href={`tel:${contact.phone}`} dir="ltr">{contact.phone}</a></li><li><a href={contact.whatsapp} target="_blank" rel="noopener noreferrer">{ar ? "واتساب" : "WhatsApp"} <span dir="ltr">{contact.mobile}</span></a></li><li><a href="/enquiry">{ar ? "الاستفسار والموافقة" : "Enquiry and consent"}</a></li></ul>
-      <ul><li><a href="/privacy">{ar ? "مسودة إشعار الخصوصية" : "Draft privacy notice"}</a></li><li><button className="linkish" onClick={() => setChoices(true)}>{ar ? "خيارات الخصوصية" : "Privacy choices"}</button></li><li><a href="/admin">{ar ? "دخول الإدارة" : "Management sign-in"}</a></li></ul>
+      <ul><li><a href="/privacy">{ar ? "مسودة إشعار الخصوصية" : "Draft privacy notice"}</a></li><li><button className="linkish" onClick={() => setChoices(true)}>{ar ? "خيارات الخصوصية" : "Privacy choices"}</button></li><li><a href="/admin">{ar ? "معاينة الإدارة" : "Manager preview"}</a></li></ul>
     </div></footer>
     <ConsentBar open={choices} onClose={() => setChoices(false)} />
   </>;
