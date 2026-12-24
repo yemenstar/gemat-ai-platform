@@ -1,5 +1,4 @@
 "use client";
-import Image from "next/image";
 import Icon from "../components/Icon";
 import Shell from "../components/Shell";
 import { useLang } from "../components/Lang";
@@ -18,24 +17,32 @@ const faq: { q: Text; a: Text }[] = [
   { q: { ar: "هل يُتخذ القرار آليًا؟", en: "Are decisions automated?" }, a: { ar: "لا. يرتب النظام السير حسب المهارة والخبرة واللغة، وأنت تختار. ولا يُعتمد ملخص مقابلة قبل أن يراجعه شخص.", en: "No. CVs are ranked by skill, experience and language, and you choose. No interview summary is approved until a person has reviewed it." } },
   { q: { ar: "هل يمكنني تقديم طلب حقيقي هنا؟", en: "Can I place a real order here?" }, a: { ar: "ليس بعد. الموقع للعرض ببيانات افتراضية. لطلب حقيقي اتصل بنا أو راسلنا على واتساب.", en: "Not yet. This site is a demonstration with sample data. For a real order, call us or send a WhatsApp message." } },
 ];
+const photoIndex: Record<string,number> = { assistant:1, cvs:2, matching:3, interviews:4, translation:5, summaries:6, orders:7, portal:8, videos:9, pwa:10 };
+function PhotoTile({index}:{index:number}) {
+  return <div aria-hidden="true" className="gemat-photo-tile" style={{backgroundPosition:`${(index%4)*100/3}% ${Math.floor(index/4)*50}%`}}/>;
+}
 export default function Home() {
   const { ar, t } = useLang();
-  return <Shell><main>
-    <section className="hero"><div className="wrap hero-grid">
-      <div className="hero-copy">
-        <h1>{ar ? "استقدم من ثلاث دول، بسعر واضح ومدة معلومة" : "Recruit from three countries, with clear prices and timing"}</h1>
-        <p>{ar ? "من اختيار السيرة إلى الوصول: مطابقة ومقابلة مترجمة ومتابعة للطلب في مكان واحد." : "From choosing a CV to arrival: matching, a translated interview and order tracking in one place."}</p>
-        <div className="row"><a className="btn gold" href="/orders">{ar ? "ابدأ طلبًا تجريبيًا" : "Start a sample order"}</a><a className="btn ghost" href={contact.whatsapp} target="_blank" rel="noopener noreferrer">{ar ? "راسلنا على واتساب" : "Message us on WhatsApp"}</a></div>
+  return <Shell><main className="gemat-home">
+    <section className="gemat-hero" aria-labelledby="gemat-hero-title"><div className="wrap gemat-hero-grid">
+      <div className="gemat-hero-copy">
+        <p className="gemat-kicker">{ar ? "شركة قمة الاختيار للاستقدام" : "GEMAT ALEKHTIAR RECRUITMENT COMPANY"}</p>
+        <h1 id="gemat-hero-title">{ar ? "اختيارك الأمثل لراحة أسرتك" : "Your ideal choice for your family’s comfort"}</h1>
+        <p className="gemat-hero-description">{ar ? "حلول استقدام متكاملة وتجربة رقمية متطورة. اكتشف خدماتنا واختر ما يناسب احتياجات أسرتك، مع فريق يرافقك في كل خطوة." : "Integrated recruitment solutions and a modern digital experience. Explore our services and find what suits your household, with a team that guides you at every step."}</p>
+        <div className="row"><a className="btn gold" href="/orders">{ar ? "ابدأ طلبًا تجريبيًا" : "Start a sample order"}</a><a className="btn ghost" href="/matching">{ar ? "استعرض المرشحات" : "Explore candidates"}</a></div>
+        <a className="gemat-hero-contact" href={contact.whatsapp} target="_blank" rel="noopener noreferrer">{ar ? "تواصل مع فريقنا عبر واتساب" : "Contact our team on WhatsApp"}</a>
       </div>
-      <div className="hero-mark"><Image className="hero-logo" src="/gemat-logo.webp" alt={ar ? "شعار شركة قمة الاختيار للاستقدام" : "GEMAT ALEKHTIAR logo"} width={300} height={300} priority /></div>
-      <section className="board" id="prices" aria-label={ar ? "الأسعار والمدة" : "Prices and timing"}>
-        <ul>{countryCodes.map(c => <li key={c}><h2>{t(countries[c])}</h2><p><b className="num">{sar(countries[c].price)}</b> {ar ? "ريال" : "SAR"}</p><p className="when">{ar ? `المدة المتوقعة ${duration.expectedMin}–${duration.expectedMax} يومًا` : `Expected in ${duration.expectedMin}–${duration.expectedMax} days`}</p><a className="btn light small" href={`/orders?country=${c}`} aria-label={`${ar ? "اطلب من" : "Order from"} ${t(countries[c])}`}>{ar ? "اطلب" : "Order"}</a></li>)}</ul>
-        <p>{ar ? `الأسعار شاملة ضريبة القيمة المضافة ولا تشمل التأمين. المدة تقديرية، والمدة المحددة للطلب ${duration.configured} يومًا.` : `Prices include VAT and exclude insurance. Times are estimates; the period set for each order is ${duration.configured} days.`}</p>
-      </section>
+      <div className="gemat-hero-media"><PhotoTile index={0}/><div className="gemat-photo-caption">{ar ? "صورة توضيحية" : "Illustrative image"}</div></div>
     </div></section>
-    <section className="wrap block" id="services"><h2>{ar ? "خدماتنا المتكاملة" : "Our integrated services"}</h2>
-      <div className="groups">{serviceGroups.map(g => <section key={g.title.en}><h3>{t(g.title)}</h3><ul>{g.items.map(s => <li key={s.id}><a className="service" href={s.href} data-service={s.id}><Icon name={s.icon} /><span><b>{t(s.title)}</b><span>{t(s.text)}</span></span></a></li>)}</ul></section>)}</div>
+    <section className="wrap gemat-prices" id="prices" aria-label={ar ? "الأسعار والمدة" : "Prices and timing"}>
+      <div className="gemat-section-heading"><h2>{ar ? "دول الاستقدام" : "Recruitment countries"}</h2><p>{ar ? "اختر وجهتك واطّلع على التكلفة والمدة المتوقعة." : "Choose a country and view the cost and estimated timing."}</p></div>
+      <ul className="gemat-country-grid">{countryCodes.map(c => <li key={c}><div className="gemat-country-top"><span className="gemat-flag" aria-hidden="true">{c === "ph" ? "🇵🇭" : c === "et" ? "🇪🇹" : "🇧🇩"}</span><h3>{t(countries[c])}</h3></div><p className="gemat-price"><b className="num">{sar(countries[c].price)}</b> {ar ? "ريال سعودي" : "SAR"}</p><p className="when">{ar ? `المدة المتوقعة ${duration.expectedMin}–${duration.expectedMax} يومًا` : `Expected in ${duration.expectedMin}–${duration.expectedMax} days`}</p><a className="btn light small" href={`/orders?country=${c}`} aria-label={`${ar ? "اطلب من" : "Order from"} ${t(countries[c])}`}>{ar ? "اطلب" : "Order"}</a></li>)}</ul>
+      <p className="gemat-price-note">{ar ? `الأسعار شاملة ضريبة القيمة المضافة ولا تشمل التأمين. المدة تقديرية، والمدة المحددة للطلب ${duration.configured} يومًا.` : `Prices include VAT and exclude insurance. Times are estimates; the period set for each order is ${duration.configured} days.`}</p>
     </section>
+    <section className="gemat-services" id="services"><div className="wrap">
+      <div className="gemat-section-heading"><h2>{ar ? "خدماتنا المتكاملة" : "Our integrated services"}</h2><p>{ar ? "تجربة رقمية تجمع خدمات الاستقدام الذكية في مكان واحد." : "A digital experience that brings smart recruitment services together."}</p></div>
+      {serviceGroups.map(g => <section className="gemat-service-group" key={g.title.en}><h3>{t(g.title)}</h3><ul className="gemat-service-grid">{g.items.map(s => <li key={s.id}><a className="service gemat-service-card" href={s.href} data-service={s.id}><div className="gemat-card-photo"><PhotoTile index={photoIndex[s.id] ?? 11}/></div><div className="gemat-card-body"><Icon name={s.icon}/><div><b>{s.id === "assistant" ? (ar ? "المساعد الذكي" : "Smart assistant") : s.id === "matching" ? (ar ? "البحث والمطابقة الذكية" : "Smart matching") : t(s.title)}</b><p>{s.id === "interviews" ? (ar ? "جرّب تجربة المقابلات بالصوت والصورة" : "Try the video interview experience") : s.id === "translation" ? (ar ? "عبارات بخمس لغات وترجمة عربية وإنجليزية تجريبية" : "Five-language phrases and Arabic–English translation preview") : t(s.text)}</p></div><span className="gemat-card-link">{ar ? "استكشف الخدمة" : "Explore service"} <span aria-hidden="true">←</span></span></div></a></li>)}</ul></section>)}
+    </div></section>
     <section className="tour"><div className="wrap"><h2>{ar ? "رحلة الطلب من البداية إلى الوصول" : "Your order, from start to arrival"}</h2>
       <ol>{steps.map(d => <li key={d.href}><a href={d.href}>{t(d.title)}</a><span>{t(d.text)}</span></li>)}</ol>
       <p>{ar ? "جرّب الرحلة بطلب افتراضي. يبقى في هذه النافذة ويُحذف عند إغلاقها." : "Try it with a sample order. It stays in this browser tab and is cleared when you close it."}</p></div></section>
